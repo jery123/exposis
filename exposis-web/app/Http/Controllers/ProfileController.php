@@ -49,13 +49,20 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $user->fill($request->validated());
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+            $user->email_verification_code = null;
+            $user->email_verification_expires_at = null;
+            $user->save();
+            $user->sendEmailVerificationNotification();
+
+            return Redirect::route('verification.notice')->with('status', 'verification-code-sent');
         }
 
-        $request->user()->save();
+        $user->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }

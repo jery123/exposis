@@ -515,9 +515,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .auth-submit:hover:not(:disabled) { background: #c94b0a; }
 .auth-submit:disabled { cursor: not-allowed; opacity: .65; }
 .auth-submit span { font-size: 15px; }
+.auth-submit-secondary { margin-top: 0; background: var(--ink); }
+.auth-submit-secondary:hover:not(:disabled) { background: #34352f; }
 .auth-links { margin-top: 19px; display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
 .auth-links p { margin: 0; color: var(--muted); font-size: 10px; }
 .auth-links a { color: var(--ink); font-size: 10px; font-weight: 700; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+.auth-link-button { padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; font-size: 10px; font-weight: 700; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 3px; }
 .auth-error { margin: 0; color: #a52e1c; font-size: 10px; line-height: 1.5; }
 .receipt-page .section-kicker { justify-content: center; }
 .receipt-page h1 { margin: 25px 0; font-size: clamp(54px, 7vw, 80px); }

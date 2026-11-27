@@ -24,7 +24,13 @@
                     <label class="auth-check" for="remember"><input id="remember" name="remember" type="checkbox"><span>Se souvenir de moi</span></label>
                     <button class="auth-submit" type="submit">Se connecter <span aria-hidden="true">↗</span></button>
                 </form>
-                <div class="auth-links"><a href="{{ route('password.request', absolute: false) }}">Mot de passe oublié ?</a><p>Pas encore membre ? <a href="{{ route('register', absolute: false) }}">Créer un compte</a></p></div>
+                <div class="auth-links">
+                    <a href="{{ route('password.request', absolute: false) }}">Mot de passe oublié ?</a>
+                    @if (session('unverified_email'))
+                        <a href="{{ route('verification.otp', ['email' => session('unverified_email')], absolute: false) }}">Valider mon compte avec un code</a>
+                    @endif
+                    <p>Pas encore membre ? <a href="{{ route('register', absolute: false) }}">Créer un compte</a></p>
+                </div>
             </section>
         </div>
     </section>
