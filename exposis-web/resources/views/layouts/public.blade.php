@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="{{ asset('css/exposis.css') }}">
     <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
     @if (request()->routeIs('about'))
-        <link rel="stylesheet" href="{{ asset('css/about.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/about.css') }}?v={{ filemtime(public_path('css/about.css')) }}">
     @endif
     @stack('styles')
 </head>

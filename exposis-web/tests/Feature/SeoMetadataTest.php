@@ -48,6 +48,12 @@ test('public page canonicals use the configured domain without query parameters'
     }
 });
 
+test('about page uses a versioned stylesheet asset', function () {
+    $this->get('/a-propos')
+        ->assertOk()
+        ->assertSee('about.css?v='.filemtime(public_path('css/about.css')), false);
+});
+
 test('robots and sitemap use canonical public URLs only', function () {
     config(['seo.site_url' => 'https://exposis.net']);
 
