@@ -1,8 +1,10 @@
 <?php
 
 use App\Models\User;
+use App\Notifications\EmailVerificationOtp;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
 
 test('email verification screen can be rendered', function () {
@@ -11,6 +13,18 @@ test('email verification screen can be rendered', function () {
     $response = $this->actingAs($user)->get('/verify-email');
 
     $response->assertStatus(200);
+});
+
+test('unverified users can request a new verification code from their account', function () {
+    Notification::fake();
+    $user = User::factory()->unverified()->create();
+
+    $this->actingAs($user)
+        ->post('/email/verification-notification')
+        ->assertRedirect()
+        ->assertSessionHas('status', 'verification-code-sent');
+
+    Notification::assertSentTo($user, EmailVerificationOtp::class);
 });
 
 test('email can be verified', function () {

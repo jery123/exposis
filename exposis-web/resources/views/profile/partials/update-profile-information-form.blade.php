@@ -26,9 +26,9 @@
                             Renvoyer l’e-mail de vérification
                         </button>
 
-                    @if (session('status') === 'verification-link-sent')
+                    @if (session('status') === 'verification-code-sent')
                         <p class="profile-page__verification-success">
-                            Un nouveau lien de vérification a été envoyé.
+                            Un nouveau code de vérification a été envoyé.
                         </p>
                     @endif
                 </div>

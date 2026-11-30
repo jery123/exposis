@@ -29,7 +29,7 @@ Route::get('/services', [PublicController::class, 'services'])->name('services')
 Route::get('/projets', [PublicController::class, 'projects'])->name('public.projects.index');
 Route::get('/projets/{project:slug}', [PublicController::class, 'project'])->name('public.projects.show');
 Route::get('/projets/{project:slug}/rapport', [PublicController::class, 'projectReport'])
-    ->middleware('auth')
+    ->middleware(['auth', 'verified'])
     ->name('public.projects.report.download');
 Route::get('/projets/{project:slug}/rapport/apercu', [PublicController::class, 'reportPreview'])
     ->middleware('throttle:20,1')
@@ -38,10 +38,10 @@ Route::get('/projets/{project:slug}/rapport/apercu/page', [PublicController::cla
     ->middleware('throttle:30,1')
     ->name('public.projects.report.preview.page');
 Route::get('/projets/{project:slug}/rapport/visualiser', [PublicController::class, 'reportViewer'])
-    ->middleware(['auth', 'throttle:20,1'])
+    ->middleware(['auth', 'verified', 'throttle:20,1'])
     ->name('public.projects.report.viewer');
 Route::get('/api/public/projects/{project:slug}/report', [PublicController::class, 'projectReport'])
-    ->middleware('auth')
+    ->middleware(['auth', 'verified'])
     ->name('api.public.projects.report.download');
 Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
 Route::get('/mentions-legales', [PublicController::class, 'legal'])->name('legal');
@@ -64,9 +64,9 @@ Route::get('/dashboard', function (Request $request) {
     return redirect()->route(
         $request->user()->hasPermissionTo('admin.access') ? 'admin.dashboard' : 'projects.index'
     );
-})->middleware('auth')->name('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/api/community/session', fn (Request $request) => response()->json([
         'user' => ['name' => $request->user()->name],
     ]))->name('community.session');
@@ -92,7 +92,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', DashboardController::class)->middleware('permission:dashboard.view')->name('dashboard');
     Route::middleware('permission:projects.manage')->group(function () {
         Route::get('/projects/export', ExportController::class)->name('projects.export');
