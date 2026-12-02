@@ -5,7 +5,7 @@
         </a>
         <nav aria-label="Navigation principale" class="main-nav">
             <a href="{{ route('about') }}">À propos</a>
-            <a href="{{ route('home') }}#approche">Notre approche</a>
+            <a href="{{ route('about') }}#approche">Notre approche</a>
             <a href="{{ route('public.projects.index') }}">Projets</a>
             <a href="{{ route('home') }}#communaute">La communauté</a>
             {{-- <a href="{{ route('contact') }}">Con   tact</a> --}}
@@ -16,7 +16,7 @@
             </button>
             <nav aria-label="Menu mobile" class="mobile-nav" id="mobile-menu" hidden>
                 <a href="{{ route('about') }}">À propos</a>
-                <a href="{{ route('home') }}#approche">Notre approche</a>
+                <a href="{{ route('about') }}#approche">Notre approche</a>
                 <a href="{{ route('public.projects.index') }}">Projets</a>
                 <a href="{{ route('home') }}#communaute">La communauté</a>
                 {{-- <a href="{{ route('contact') }}">Contact</a> --}}

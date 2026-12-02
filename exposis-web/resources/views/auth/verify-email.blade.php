@@ -14,7 +14,7 @@
             </aside>
             <section aria-labelledby="auth-title" class="auth-panel">
                 <span aria-hidden="true" class="auth-panel-mark">∞</span>
-                <div class="auth-heading">
+                  <div class="auth-heading">
                     <span class="auth-step">Sécurité du compte · 03</span>
                     <h2 id="auth-title">Vérifiez votre adresse e-mail.</h2>
                     <p>Entrez le code à 6 chiffres envoyé à votre adresse. Il expire dans 10 minutes.</p>

@@ -11,7 +11,7 @@
             <a href="{{ route('about') }}">À propos d’EXPOSIS</a>
             <a href="{{ route('services') }}">Domaines et services</a>
             <a href="{{ route('public.projects.index') }}">Projets de la communauté</a>
-            <a href="{{ route('home') }}#approche">Notre approche</a>
+            <a href="{{ route('about') }}#approche">Notre approche</a>
         </div>
         <div>
             <p class="footer-label">Participer</p>

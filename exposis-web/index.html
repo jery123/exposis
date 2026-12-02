@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            background: #080b12;
+        }
+
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(99,102,241,.16), transparent 35%),
+                radial-gradient(circle at 80% 80%, rgba(16,185,129,.12), transparent 35%),
+                #080b12;
+        }
+
+        .orb {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .18;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+
+        .orb.one {
+            background: #6366f1;
+            top: -150px;
+            left: -100px;
+        }
+
+        .orb.two {
+            background: #10b981;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(60px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: min(90%, 760px);
+            text-align: center;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 55px;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #6366f1, #10b981);
+            font-size: 18px;
+            box-shadow: 0 0 30px rgba(99,102,241,.3);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,.12);
+            background: rgba(255,255,255,.04);
+            padding: 10px 16px;
+            border-radius: 50px;
+            color: #cbd5e1;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 12px #10b981;
+        }
+
+        h1 {
+            font-size: clamp(45px, 8vw, 82px);
+            line-height: 1.08;
+            letter-spacing: -4px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .description {
+            color: #94a3b8;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 520px;
+            margin: 0 auto 35px;
+        }
+
+        .form {
+            display: flex;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 6px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 14px;
+            background: rgba(255,255,255,.04);
+            backdrop-filter: blur(15px);
+        }
+
+        .form input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 14px;
+            font-size: 14px;
+        }
+
+        .form input::placeholder {
+            color: #64748b;
+        }
+
+        .form button {
+            border: none;
+            border-radius: 10px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #6366f1, #10b981);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99,102,241,.25);
+        }
+
+        .note {
+            margin-top: 16px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .footer {
+            margin-top: 70px;
+            color: #475569;
+            font-size: 13px;
+        }
+
+        .footer span {
+            color: #94a3b8;
+        }
+
+        @media(max-width: 600px) {
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            .logo {
+                margin-bottom: 40px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .form button {
+                padding: 12px;
+                font-size: 12px;
+            }
+
+            .footer {
+                margin-top: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background">
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+    </div>
+
+    <main class="container">
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            <span>YourBrand</span>
+        </div>
+
+        <div class="badge">
+            <span class="dot"></span>
+            Something new is on the way
+        </div>
+
+        <h1>
+            We're building<br>
+            <span>something great.</span>
+        </h1>
+
+        <p class="description">
+            Something exciting is taking shape behind the scenes.
+            We're working hard to bring you an experience worth waiting for.
+            Stay tuned — the future is almost here.
+        </p>
+
+        <form class="form" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">Notify me</button>
+        </form>
+
+        <p class="note">
+            Be among the first to discover what we're building.
+        </p>
+
+        <div class="footer">
+            © {{ date('Y') }} <span>YourBrand</span>.
+            Crafted with intention.
+        </div>
+
+    </main>
+
+</body>
+</html>

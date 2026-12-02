@@ -58,7 +58,7 @@
             </div>
         </section>
 
-        <section class="about-process" aria-labelledby="process-title">
+        <section class="about-process" aria-labelledby="process-title" id="approche">
             <div class="about-inner">
                 <div class="about-process-heading">
                     <div class="about-section-kicker about-section-kicker-light"><span>03</span> Notre approche</div>
