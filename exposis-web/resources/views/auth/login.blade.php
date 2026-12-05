@@ -16,7 +16,14 @@
                 <span aria-hidden="true" class="auth-panel-mark">∞</span>
                 <div class="auth-heading"><span class="auth-step">Espace membre · 01</span><h2 id="auth-title">Bon retour parmi nous.</h2><p>Connectez-vous pour retrouver vos projets et la communauté.</p></div>
                 @if (session('status'))<p class="auth-message" role="status">{{ session('status') }}</p>@endif
-                @if ($errors->any())<p class="auth-message auth-message-error" role="alert">Vérifiez les champs signalés puis réessayez.</p>@endif
+                @if (session('unverified_email'))
+                    <p class="auth-message auth-message-error" role="alert">
+                        Votre compte n’est pas encore validé.
+                        <a href="{{ route('verification.otp', ['email' => session('unverified_email')], absolute: false) }}">Valider mon compte avec un code</a>
+                    </p>
+                @elseif ($errors->any())
+                    <p class="auth-message auth-message-error" role="alert">Vérifiez les champs signalés puis réessayez.</p>
+                @endif
                 <form action="{{ route('login', absolute: false) }}" class="auth-form" method="POST">
                     @csrf
                     <div class="auth-field"><label for="email">Adresse e-mail</label><input aria-describedby="@error('email') email-error @enderror" autocomplete="username" autofocus id="email" name="email" required type="email" value="{{ old('email') }}">@error('email')<p class="auth-error" id="email-error">{{ $message }}</p>@enderror</div>
@@ -26,9 +33,6 @@
                 </form>
                 <div class="auth-links">
                     <a href="{{ route('password.request', absolute: false) }}">Mot de passe oublié ?</a>
-                    @if (session('unverified_email'))
-                        <a href="{{ route('verification.otp', ['email' => session('unverified_email')], absolute: false) }}">Valider mon compte avec un code</a>
-                    @endif
                     <p>Pas encore membre ? <a href="{{ route('register', absolute: false) }}">Créer un compte</a></p>
                 </div>
             </section>

@@ -32,6 +32,7 @@ test('unverified users are told to validate their account before logging in', fu
         ->assertSessionHas('unverified_email', $user->email);
 
     $this->get('/login')
+        ->assertSee('Votre compte n’est pas encore validé.')
         ->assertSee('Valider mon compte avec un code')
         ->assertSee(route('verification.otp', ['email' => $user->email], absolute: false), escape: false);
 });
