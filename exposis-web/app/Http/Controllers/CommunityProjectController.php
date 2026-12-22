@@ -147,7 +147,7 @@ class CommunityProjectController extends Controller
         $data['body'] = ProjectBody::sanitize($data['body']);
         if (trim(strip_tags($data['body'])) === '') {
             throw ValidationException::withMessages([
-                'body' => 'La description du projet est obligatoire.',
+                'body' => __('La description du projet est obligatoire.'),
             ]);
         }
 
@@ -222,12 +222,12 @@ class CommunityProjectController extends Controller
             return response()->json([
                 'slug' => $project->slug,
                 'status' => 'pending_review',
-                'message' => 'Votre projet a été transmis à l’équipe EXPOSIS pour validation avant publication.',
+                'message' => __('Votre projet a été transmis à l’équipe EXPOSIS pour validation avant publication.'),
             ], 201);
         }
 
         return redirect()->route('community.projects.index')
-            ->with('status', 'Votre projet a été transmis à l’équipe EXPOSIS pour validation avant publication.');
+            ->with('status', __('Votre projet a été transmis à l’équipe EXPOSIS pour validation avant publication.'));
     }
 
     public function storeReport(Request $request, PublicProject $project)
@@ -267,6 +267,6 @@ class CommunityProjectController extends Controller
         }
 
         return redirect()->route('community.projects.index')
-            ->with('status', 'Votre rapport a été transmis à l’équipe EXPOSIS. Il sera téléchargeable par tous après validation.');
+            ->with('status', __('Votre rapport a été transmis à l’équipe EXPOSIS. Il sera téléchargeable par tous après validation.'));
     }
 }

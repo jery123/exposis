@@ -3,6 +3,34 @@
 @tailwind utilities;
 
 @layer components {
+    .language-switcher {
+        display: inline-flex;
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .language-switcher button {
+        min-height: 36px;
+        padding: 0 11px;
+        border: 1px solid #d5d4ce;
+        background: transparent;
+        color: #171815;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .language-switcher button:hover {
+        border-color: #e56018;
+        color: #e56018;
+    }
+
+    .language-switcher button:focus-visible {
+        outline: 2px solid #e56018;
+        outline-offset: 3px;
+    }
+
     .member-projects {
         --member-ink: #171815;
         --member-muted: #72736b;

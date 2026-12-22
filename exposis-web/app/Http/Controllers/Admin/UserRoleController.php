@@ -70,7 +70,7 @@ class UserRoleController extends Controller
         return response()->streamDownload(function () use ($users): void {
             $output = fopen('php://output', 'w');
             fwrite($output, "\xEF\xBB\xBF");
-            fputcsv($output, ['Nom', 'Adresse e-mail', 'Organisation', 'Téléphone', 'Rôle', 'E-mail vérifié', 'Date de création']);
+            fputcsv($output, [__('Nom'), __('Adresse e-mail'), __('Organisation'), __('Téléphone'), __('Rôle'), __('E-mail vérifié'), __('Date de création')]);
 
             $users->chunkById(200, function ($batch) use ($output): void {
                 foreach ($batch as $user) {
@@ -80,7 +80,7 @@ class UserRoleController extends Controller
                         $user->organization_name,
                         $user->phone,
                         $user->roleLabel(),
-                        $user->email_verified_at ? 'Oui' : 'Non',
+                        $user->email_verified_at ? __('Oui') : __('Non'),
                         $user->created_at?->toDateString(),
                     ]));
                 }
@@ -127,7 +127,7 @@ class UserRoleController extends Controller
 
         if ($request->user()->is($user) && $user->role_id !== $role->id) {
             throw ValidationException::withMessages([
-                'role_id' => 'Vous ne pouvez pas modifier votre propre rôle.',
+                'role_id' => __('Vous ne pouvez pas modifier votre propre rôle.'),
             ]);
         }
 
@@ -141,7 +141,7 @@ class UserRoleController extends Controller
 
         if ($currentlyAdmin && ! $willBeAdmin && $otherAdminCount === 0) {
             throw ValidationException::withMessages([
-                'role_id' => 'Le dernier administrateur doit rester actif.',
+                'role_id' => __('Le dernier administrateur doit rester actif.'),
             ]);
         }
 
@@ -150,6 +150,6 @@ class UserRoleController extends Controller
             'role' => $role->slug,
         ])->save();
 
-        return back()->with('status', 'Rôle attribué à '.$user->name.'.');
+        return back()->with('status', __('Rôle attribué à :name.', ['name' => $user->name]));
     }
 }

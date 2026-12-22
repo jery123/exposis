@@ -27,7 +27,7 @@ class EmailVerificationOtpController extends Controller
             'email' => ['required', 'email', 'max:255'],
             'code' => ['required', 'digits:6'],
         ], [
-            'code.digits' => 'Le code doit contenir exactement 6 chiffres.',
+            'code.digits' => __('Le code doit contenir exactement 6 chiffres.'),
         ]);
 
         $user = User::query()
@@ -36,7 +36,7 @@ class EmailVerificationOtpController extends Controller
 
         if (! $user || $user->hasVerifiedEmail() || ! $user->hasValidEmailVerificationCode($validated['code'])) {
             throw ValidationException::withMessages([
-                'code' => 'Le code est invalide ou a expiré. Demandez un nouveau code puis réessayez.',
+                'code' => __('Le code est invalide ou a expiré. Demandez un nouveau code puis réessayez.'),
             ]);
         }
 
@@ -47,7 +47,7 @@ class EmailVerificationOtpController extends Controller
         event(new Verified($user));
 
         return redirect()->route('login')
-            ->with('status', 'Votre adresse e-mail a été validée. Vous pouvez maintenant vous connecter.');
+            ->with('status', __('Votre adresse e-mail a été validée. Vous pouvez maintenant vous connecter.'));
     }
 
     public function resend(Request $request): RedirectResponse
@@ -66,7 +66,7 @@ class EmailVerificationOtpController extends Controller
 
         return back()->with(
             'status',
-            'Si cette adresse correspond à un compte non validé, un nouveau code vient d’être envoyé.'
+            __('Si cette adresse correspond à un compte non validé, un nouveau code vient d’être envoyé.')
         );
     }
 }

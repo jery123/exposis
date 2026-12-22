@@ -1,10 +1,12 @@
 <?php
+
 namespace Tests\Feature;
 
 use App\Models\PublicProject;
+use App\Models\PublicProjectReport;
 use App\Support\ReportDocumentRenderer;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
@@ -13,7 +15,51 @@ class PublicPagesTest extends TestCase
 
     public function test_public_pages_load(): void
     {
-        foreach (['/', '/a-propos', '/services', '/projets', '/contact', '/mentions-legales'] as $u) $this->get($u)->assertOk();
+        foreach (['/', '/a-propos', '/services', '/projets', '/contact', '/mentions-legales'] as $u) {
+            $this->get($u)->assertOk();
+        }
+    }
+
+    public function test_visitors_can_switch_languages_and_keep_their_choice(): void
+    {
+        $this->from(route('home'))
+            ->post(route('locale.update'), ['locale' => 'en'])
+            ->assertRedirect();
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('<html lang="en">', false)
+            ->assertSee('>About</a>', false)
+            ->assertSee('Switch to French');
+
+        $this->from(route('home'))
+            ->post(route('locale.update'), ['locale' => 'fr'])
+            ->assertRedirect();
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('<html lang="fr">', false)
+            ->assertSee('>À propos</a>', false)
+            ->assertSee('English');
+    }
+
+    public function test_visitors_cannot_select_an_unsupported_language(): void
+    {
+        $this->from(route('home'))
+            ->post(route('locale.update'), ['locale' => 'es'])
+            ->assertSessionHasErrors('locale');
+
+        $this->get(route('home'))
+            ->assertSee('<html lang="'.config('app.locale').'">', false);
+    }
+
+    public function test_public_services_page_uses_the_selected_language(): void
+    {
+        $this->withSession(['locale' => 'en'])
+            ->get(route('services'))
+            ->assertOk()
+            ->assertSee('From idea to prototype.')
+            ->assertSee('Frequently asked questions');
     }
 
     public function test_only_published_projects_are_visible(): void
@@ -119,11 +165,11 @@ class PublicPagesTest extends TestCase
         $renderer = \Mockery::mock(ReportDocumentRenderer::class);
         $renderer->shouldReceive('previewPageCount')
             ->once()
-            ->with(\Mockery::type(\App\Models\PublicProjectReport::class))
+            ->with(\Mockery::type(PublicProjectReport::class))
             ->andReturn(2);
         $renderer->shouldReceive('previewImage')
             ->once()
-            ->with(\Mockery::type(\App\Models\PublicProjectReport::class), 1)
+            ->with(\Mockery::type(PublicProjectReport::class), 1)
             ->andReturn('preview image bytes');
         $this->app->instance(ReportDocumentRenderer::class, $renderer);
 

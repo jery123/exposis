@@ -92,10 +92,10 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function roleLabel(): string
     {
-        return $this->accessRole?->name ?? match ($this->role) {
+        return $this->accessRole?->name ?? __(match ($this->role) {
             'admin' => 'Administrateur',
             'visitor' => 'Visiteur',
             default => 'Membre',
-        };
+        });
     }
 }

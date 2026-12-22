@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Project;
@@ -24,8 +25,11 @@ class ProjectMessageController extends Controller
                 } elseif (! $admin) {
                     Notification::route('mail', config('services.exposis.inbox'))->notify(new NewProjectMessage($project, true));
                 }
-            } catch (\Throwable $e) { report($e); }
+            } catch (\Throwable $e) {
+                report($e);
+            }
         }
-        return back()->with('status', $internal ? 'Note interne ajoutée.' : 'Message envoyé.');
+
+        return back()->with('status', __($internal ? 'Note interne ajoutée.' : 'Message envoyé.'));
     }
 }

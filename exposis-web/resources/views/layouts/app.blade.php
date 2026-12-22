@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Espace membre | EXPOSIS')</title>
+    <title>@yield('title', __('Espace membre | EXPOSIS'))</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
 </head>
 <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <a class="skip-link" href="#contenu">{{ __('Aller au contenu') }}</a>
     @include('layouts.site-header')
     @isset($header)
         <div class="portal"><div class="portal__inner">{{ $header }}</div></div>

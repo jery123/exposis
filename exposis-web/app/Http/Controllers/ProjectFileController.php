@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Project;
@@ -17,13 +18,15 @@ class ProjectFileController extends Controller
                 'path' => $f->store("projects/{$project->id}", 'local'), 'size' => $f->getSize()]);
         }
         $project->record('file');
-        return back()->with('status', 'Fichier(s) ajouté(s).');
+
+        return back()->with('status', __('Fichier(s) ajouté(s).'));
     }
 
     public function download(ProjectFile $file)
     {
         $this->authorize('view', $file->project);
         abort_unless(Storage::disk('local')->exists($file->path), 404);
+
         return Storage::disk('local')->download($file->path, $file->original_name);
     }
 }

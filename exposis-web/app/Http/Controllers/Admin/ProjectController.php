@@ -119,7 +119,7 @@ class ProjectController extends Controller
             }
         }
 
-        return back()->with('status', 'Projet mis à jour.');
+        return back()->with('status', __('Projet mis à jour.'));
     }
 
     public function evaluate(Request $r, Project $project)
@@ -136,6 +136,6 @@ class ProjectController extends Controller
             $project->update(['status' => 'evaluated']);
         }
 
-        return back()->with('status', 'Évaluation enregistrée.');
+        return back()->with('status', __('Évaluation enregistrée.'));
     }
 }

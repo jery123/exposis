@@ -71,7 +71,7 @@ class RoleController extends Controller
         $slug = Str::slug($data['name']) ?: 'role-'.Str::lower(Str::random(8));
 
         if (Role::where('slug', $slug)->exists()) {
-            return back()->withInput()->withErrors(['name' => 'Un rôle portant ce nom existe déjà.']);
+            return back()->withInput()->withErrors(['name' => __('Un rôle portant ce nom existe déjà.')]);
         }
 
         $role = Role::create([
@@ -81,7 +81,7 @@ class RoleController extends Controller
         ]);
         $role->permissions()->sync($data['permission_ids'] ?? []);
 
-        return redirect()->route('admin.roles.index')->with('status', 'Rôle créé.');
+        return redirect()->route('admin.roles.index')->with('status', __('Rôle créé.'));
     }
 
     public function edit(Request $request, Role $role): View|JsonResponse
@@ -129,7 +129,7 @@ class RoleController extends Controller
 
         if ($roleHasAdminAccess && ! $willHaveAdminAccess && $otherAdminCount === 0 && $role->users()->exists()) {
             throw ValidationException::withMessages([
-                'permission_ids' => 'Au moins un rôle actif doit conserver des permissions d’administration.',
+                'permission_ids' => __('Au moins un rôle actif doit conserver des permissions d’administration.'),
             ]);
         }
 
@@ -139,7 +139,7 @@ class RoleController extends Controller
         ]);
         $role->permissions()->sync($permissionIds);
 
-        return redirect()->route('admin.roles.index')->with('status', 'Rôle mis à jour.');
+        return redirect()->route('admin.roles.index')->with('status', __('Rôle mis à jour.'));
     }
 
     public function destroy(Role $role): RedirectResponse
@@ -147,12 +147,12 @@ class RoleController extends Controller
         abort_if($role->is_system, 403);
 
         if ($role->users()->exists()) {
-            return back()->withErrors(['role' => 'Ce rôle est attribué à des comptes. Réattribuez-les avant de le supprimer.']);
+            return back()->withErrors(['role' => __('Ce rôle est attribué à des comptes. Réattribuez-les avant de le supprimer.')]);
         }
 
         $role->delete();
 
-        return redirect()->route('admin.roles.index')->with('status', 'Rôle supprimé.');
+        return redirect()->route('admin.roles.index')->with('status', __('Rôle supprimé.'));
     }
 
     /**

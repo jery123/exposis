@@ -120,7 +120,7 @@ class ProjectController extends Controller
                 ->with('submission_reference', $project->reference);
         }
 
-        return redirect()->route('projects.show', $project)->with('status', 'Merci ! Votre projet a bien été reçu. Aucun droit n’est transféré ; un NDA précède tout travail approfondi.');
+        return redirect()->route('projects.show', $project)->with('status', __('Merci ! Votre projet a bien été reçu. Aucun droit n’est transféré ; un NDA précède tout travail approfondi.'));
     }
 
     public function show(Request $request, Project $project)
@@ -143,7 +143,7 @@ class ProjectController extends Controller
                     'messages' => $project->messages
                         ->where('is_internal', false)
                         ->map(fn ($message) => [
-                            'author' => $message->user?->name ?? 'Équipe EXPOSIS',
+                            'author' => $message->user?->name ?? __('Équipe EXPOSIS'),
                             'body' => $message->body,
                             'created_at' => $message->created_at?->toIso8601String(),
                         ])->values(),

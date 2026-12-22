@@ -89,7 +89,7 @@ class PublicProjectController extends Controller
     {
         PublicProject::create($this->data($r));
 
-        return redirect()->route('admin.public-projects.index')->with('status', 'Projet créé.');
+        return redirect()->route('admin.public-projects.index')->with('status', __('Projet créé.'));
     }
 
     public function update(Request $r, PublicProject $public_project)
@@ -105,7 +105,7 @@ class PublicProjectController extends Controller
             ]);
         }
 
-        return redirect()->route('admin.public-projects.index')->with('status', 'Projet mis à jour.');
+        return redirect()->route('admin.public-projects.index')->with('status', __('Projet mis à jour.'));
     }
 
     public function destroy(PublicProject $public_project)
@@ -120,7 +120,7 @@ class PublicProjectController extends Controller
         }
         $public_project->delete();
 
-        return back()->with('status', 'Projet supprimé.');
+        return back()->with('status', __('Projet supprimé.'));
     }
 
     public function image(PublicProject $public_project, PublicProjectImage $image)

@@ -6,7 +6,9 @@
     $pageDescription = trim($__env->yieldContent('description', config('seo.description')));
     $robots = trim($__env->yieldContent('robots', 'index, follow, max-image-preview:large'));
     $socialImage = trim($__env->yieldContent('og_image', $siteUrl.'/images/exposis-social-card.png'));
-    $socialImageAlt = trim($__env->yieldContent('og_image_alt', 'Logo EXPOSIS, laboratoire de recherche, d’expérimentation et d’innovation numérique.'));
+    $socialImageAlt = trim($__env->yieldContent('og_image_alt', __('Logo EXPOSIS, laboratoire de recherche, d’expérimentation et d’innovation numérique.')));
+    $seoLanguage = app()->isLocale('en') ? 'en' : 'fr-CI';
+    $socialLocale = app()->isLocale('en') ? 'en_US' : 'fr_CI';
     $hasCustomSocialImage = $__env->hasSection('og_image');
     $routeName = request()->route()?->getName();
     $pageType = match (true) {
@@ -23,7 +25,7 @@
         'url' => $canonicalUrl,
         'name' => $pageTitle,
         'description' => $pageDescription,
-        'inLanguage' => 'fr-CI',
+        'inLanguage' => $seoLanguage,
         'isPartOf' => ['@id' => $websiteId],
         'about' => ['@id' => $organizationId],
     ];
@@ -48,15 +50,15 @@
                 '@id' => $organizationId,
                 'name' => 'EXPOSIS',
                 'url' => $siteUrl.'/',
-                'description' => config('seo.description'),
+                'description' => __('Laboratoire indépendant de recherche appliquée, d’expérimentation et d’innovation numérique en Côte d’Ivoire.'),
                 'logo' => [
                     '@type' => 'ImageObject',
                     'url' => $siteUrl.'/images/exposis-logo-orange.png',
                 ],
                 'email' => 'contact-lab@exposis.net',
                 'areaServed' => [
-                    ['@type' => 'Country', 'name' => 'Côte d’Ivoire'],
-                    ['@type' => 'Continent', 'name' => 'Afrique'],
+                    ['@type' => 'Country', 'name' => __('Côte d’Ivoire')],
+                    ['@type' => 'Continent', 'name' => __('Afrique')],
                 ],
             ],
             [
@@ -64,7 +66,7 @@
                 '@id' => $websiteId,
                 'url' => $siteUrl.'/',
                 'name' => 'EXPOSIS',
-                'inLanguage' => 'fr-CI',
+                'inLanguage' => $seoLanguage,
                 'publisher' => ['@id' => $organizationId],
             ],
             $pageSchema,
@@ -72,20 +74,20 @@
     ];
 
     $breadcrumbs = match (true) {
-        $routeName === 'about' => [['À propos', $siteUrl.'/a-propos']],
-        $routeName === 'services' => [['Domaines d’exploration', $siteUrl.'/services']],
-        $routeName === 'public.projects.index' => [['Projets', $siteUrl.'/projets']],
+        $routeName === 'about' => [[__('À propos'), $siteUrl.'/a-propos']],
+        $routeName === 'services' => [[__('Domaines d’exploration'), $siteUrl.'/services']],
+        $routeName === 'public.projects.index' => [[__('Projets'), $siteUrl.'/projets']],
         $routeName === 'public.projects.show' => [
-            ['Projets', $siteUrl.'/projets'],
+            [__('Projets'), $siteUrl.'/projets'],
             [$project->title ?? $pageTitle, $canonicalUrl],
         ],
-        $routeName === 'contact' => [['Contact', $siteUrl.'/contact']],
-        $routeName === 'legal' => [['Mentions légales', $siteUrl.'/mentions-legales']],
+        $routeName === 'contact' => [[__('Contact'), $siteUrl.'/contact']],
+        $routeName === 'legal' => [[__('Mentions légales'), $siteUrl.'/mentions-legales']],
         default => [],
     };
 
     if ($breadcrumbs !== []) {
-        array_unshift($breadcrumbs, ['Accueil', $siteUrl.'/']);
+        array_unshift($breadcrumbs, [__('Accueil'), $siteUrl.'/']);
         $breadcrumbItems = array_map(
             fn (array $breadcrumb, int $index): array => [
                 '@type' => 'ListItem',
@@ -111,7 +113,7 @@
 <meta property="og:url" content="{{ $canonicalUrl }}">
 <meta property="og:type" content="{{ $__env->yieldContent('og_type', 'website') }}">
 <meta property="og:site_name" content="EXPOSIS">
-<meta property="og:locale" content="fr_CI">
+<meta property="og:locale" content="{{ $socialLocale }}">
 <meta property="og:image" content="{{ $socialImage }}">
 <meta property="og:image:alt" content="{{ $socialImageAlt }}">
 @unless ($hasCustomSocialImage)

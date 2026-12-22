@@ -17,6 +17,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::post('/locale', function (Request $request) {
+    $validated = $request->validate([
+        'locale' => ['required', 'in:en,fr'],
+    ]);
+
+    $request->session()->put('locale', $validated['locale']);
+
+    return redirect()->back();
+})->name('locale.update');
+
 Route::get('/robots.txt', fn () => response(
     "User-agent: *\nDisallow:\nSitemap: ".rtrim(config('seo.site_url'), '/')."/sitemap.xml\n",
     200,

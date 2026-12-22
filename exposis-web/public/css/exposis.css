@@ -73,6 +73,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .mobile-menu-toggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
 .mobile-nav { display: none; }
 .header-actions { gap: 25px; }
+.language-switcher { display: inline-flex; flex: 0 0 auto; margin: 0; }
+.language-switcher button { min-height: 35px; padding: 0 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; }
+.language-switcher button:hover { border-color: var(--orange); color: var(--orange); }
+.language-switcher button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .account-actions { display: flex; align-items: center; gap: 25px; }
 .account-session-error { color: #a23c18; font-size: 10px; }
 .account-menu { position: relative; }
